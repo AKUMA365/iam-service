@@ -1,12 +1,13 @@
-package com.akuma365.fearcorestudios.iamjwtservice.service;
+package com.akuma365.fearcorestudios.iamjwtservice.service.impl;
 
+import com.akuma365.fearcorestudios.iamjwtservice.service.PostService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class PostServiceimpl implements PostService {
+public class PostServiceImpl implements PostService {
 
     private final List<String> posts = new ArrayList<>();
 

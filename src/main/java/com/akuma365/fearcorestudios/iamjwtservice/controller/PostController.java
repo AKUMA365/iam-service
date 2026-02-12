@@ -1,6 +1,6 @@
 package com.akuma365.fearcorestudios.iamjwtservice.controller;
 
-import com.akuma365.fearcorestudios.iamjwtservice.service.PostServiceimpl;
+import com.akuma365.fearcorestudios.iamjwtservice.service.impl.PostServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +15,10 @@ import java.util.Map;
 @RequestMapping("/posts")
 public class PostController {
 
-    private final PostServiceimpl postServiceimpl;
+    private final PostServiceImpl postServiceimpl;
 
     @Autowired
-    public PostController(PostServiceimpl postServiceimpl) {
+    public PostController(PostServiceImpl postServiceimpl) {
         this.postServiceimpl = postServiceimpl;
     }
 
