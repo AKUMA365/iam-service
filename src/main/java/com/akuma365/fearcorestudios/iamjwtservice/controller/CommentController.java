@@ -1,11 +1,11 @@
 package com.akuma365.fearcorestudios.iamjwtservice.controller;
 
 import com.akuma365.fearcorestudios.iamjwtservice.service.CommentService;
+import com.akuma365.fearcorestudios.iamjwtservice.service.impl.CommentServiceImpl;
 import com.akuma365.fearcorestudios.iamjwtservice.service.impl.SecondCommentServiceImpl;
-import org.apache.tomcat.util.threads.RetryableQueue;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,28 +18,30 @@ import java.util.Map;
 @RequestMapping("/comments")
 public class CommentController {
 
-    private CommentService commentService;
+    private final CommentService defaultCommentService;
+    private final CommentService advancedCommentService;
 
     @Autowired
-    public void setCommentService(CommentService commentService) {
-        this.commentService = commentService;
+    public CommentController(
+            CommentService defaultCommentService,
+            @Qualifier("advancedCommentService") CommentService advancedCommentService) {
+        this.defaultCommentService = defaultCommentService;
+        this.advancedCommentService = advancedCommentService;
     }
 
-    @PostMapping("/create")
-    public ResponseEntity<String> addComment(@RequestBody Map<String, Object> requestBody) {
+    @PostMapping("/createDefault")
+    public ResponseEntity<String> createDefaultComment(@RequestBody Map<String, Object> requestBody) {
         String content =  (String) requestBody.get("content");
-        commentService.createComment(content);
+        defaultCommentService.createComment(content);
 
         return new ResponseEntity<>("Comment added: " + content, HttpStatus.OK);
     };
 
-    @PostMapping("/switchService")
-    public ResponseEntity<String> switchToSecondService(@RequestBody Map<String, Object> requestBody) {
-        this.commentService = new SecondCommentServiceImpl();
-
+    @PostMapping("/createAdvanced")
+    public ResponseEntity<String> createAdvancedCommennt(@RequestBody Map<String, Object> requestBody) {
         String content =  (String) requestBody.get("content");
-        commentService.createComment(content);
+        advancedCommentService.createComment(content);
 
-        return new ResponseEntity<>("Switch to SecondCommentService and added: " + content, HttpStatus.OK);
+        return new ResponseEntity<>("Advanced comment added: " + content, HttpStatus.OK);
     };
 }
